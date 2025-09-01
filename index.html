@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margulan Seissembayev - Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .profile {
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 16px;
+            color: #a0aec0;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link {
+            display: block;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .link:hover::before {
+            opacity: 1;
+        }
+
+        .link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .link-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .link-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .link-subtitle {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .arrow {
+            font-size: 16px;
+            color: #718096;
+            transition: transform 0.3s ease;
+        }
+
+        .link:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Specific link colors */
+        .wikipedia { border-left: 3px solid #000; }
+        .youtube { border-left: 3px solid #FF0000; }
+        .instagram { border-left: 3px solid #E4405F; }
+        .forbes { border-left: 3px solid #0066CC; }
+        .education { border-left: 3px solid #28A745; }
+        .business { border-left: 3px solid #6F42C1; }
+        .press { border-left: 3px solid #FD7E14; }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .name {
+                font-size: 22px;
+            }
+            
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 30px;
+            }
+            
+            .link {
+                padding: 14px 16px;
+            }
+            
+            .link-title {
+                font-size: 14px;
+            }
+        }
+
+        /* Subtle animations */
+        .container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link {
+            animation: slideIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .link:nth-child(1) { animation-delay: 0.1s; }
+        .link:nth-child(2) { animation-delay: 0.2s; }
+        .link:nth-child(3) { animation-delay: 0.3s; }
+        .link:nth-child(4) { animation-delay: 0.4s; }
+        .link:nth-child(5) { animation-delay: 0.5s; }
+        .link:nth-child(6) { animation-delay: 0.6s; }
+        .link:nth-child(7) { animation-delay: 0.7s; }
+        .link:nth-child(8) { animation-delay: 0.8s; }
+        .link:nth-child(9) { animation-delay: 0.9s; }
+        .link:nth-child(10) { animation-delay: 1.0s; }
+        .link:nth-child(11) { animation-delay: 1.1s; }
+        .link:nth-child(12) { animation-delay: 1.2s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <div class="avatar">MS</div>
+            <h1 class="name">Margulan Seissembayev</h1>
+            <p class="title">Entrepreneur & Investor</p>
+            <p class="description">Connect with me across all platforms</p>
+        </div>
+
+        <div class="links">
+            <a href="https://en.wikipedia.org/wiki/Margulan_Seissembayev" class="link wikipedia" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📚</span>
+                    <div class="link-text">
+                        <div class="link-title">Wikipedia</div>
+                        <div class="link-subtitle">Biography & Background</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://youtube.com/@margulan.seissembai?si=HQQMPKyNAuNQDEFV" class="link youtube" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📺</span>
+                    <div class="link-text">
+                        <div class="link-title">YouTube</div>
+                        <div class="link-subtitle">Video Content & Insights</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://margulan.info/" class="link education" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">🎓</span>
+                    <div class="link-text">
+                        <div class="link-title">Margulan.info</div>
+                        <div class="link-subtitle">Educational Platform</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/seissembai.margulan/" class="link instagram" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📸</span>
+                    <div class="link-text">
+                        <div class="link-title">Instagram</div>
+                        <div class="link-subtitle">Main Personal Account</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/margulan.ar?igsh=ZjB4MDV1eDF3azYx&utm_source=qr" class="link instagram" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">🌙</span>
+                    <div class="link-text">
+                        <div class="link-title">Instagram Arabic</div>
+                        <div class="link-subtitle">Arabic Content</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/margulan.business/" class="link business" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">💼</span>
+                    <div class="link-text">
+                        <div class="link-title">Business</div>
+                        <div class="link-subtitle">Business Updates</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/margulan_investment_partners/" class="link business" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📈</span>
+                    <div class="link-text">
+                        <div class="link-title">Investments</div>
+                        <div class="link-subtitle">Investment Partners</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://forbes.kz/person/margulan_seissembayev/" class="link forbes" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📰</span>
+                    <div class="link-text">
+                        <div class="link-title">Forbes</div>
+                        <div class="link-subtitle">Media Coverage</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://nyweekly.com/business/the-path-to-billions-lessons-of-success-from-margulan-seissembai/" class="link press" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📰</span>
+                    <div class="link-text">
+                        <div class="link-title">NY Weekly</div>
+                        <div class="link-subtitle">Path to Billions Article</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/margulan.books/" class="link business" target="_blank">
+                <div class="link-content">
+                    <span class="link-icon">📚</span>
+                    <div class="link-text">
+                        <div class="link-title">Books</div>
+                        <div class="link-subtitle">Book Projects</div>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
